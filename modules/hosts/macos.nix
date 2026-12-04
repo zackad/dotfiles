@@ -55,6 +55,7 @@
         pkgs.php84
         pkgs.pigz
         pkgs.pinentry-curses
+        pkgs.podman
         pkgs.pwgen
         pkgs.openssh
         pkgs.sshpass
