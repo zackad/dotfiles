@@ -67,7 +67,6 @@ let
           '';
           plugins = [
             "git"
-            "yarn"
           ];
         };
         envExtra = ''
@@ -88,15 +87,28 @@ let
             fi
           '')
 
-          (''
+          (lib.mkBefore ''
+            # Prepend nix profile
+            # Nix
+            if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
+              . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
+            fi
+
+            # home-manager session
+            if [ -e $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh ]; then
+              . $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh
+            fi
+            # End Nix
+          '')
+
+          (lib.mkOrder 550''
             [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-            unalias yy
-
-            source ~/.nix-profile/share/zsh/site-functions/_symfony-autocomplete
-
             fpath=($HOME/.nix-profile/share/zsh/site-functions $fpath)
-            autoload -Uz compinit
-            compinit
+          '')
+
+          (''
+            # Additional autocomplete
+            source ~/.nix-profile/share/zsh/site-functions/_symfony-autocomplete
           '')
 
           # Wrapper for mintotp with password-store integration
@@ -109,20 +121,6 @@ let
               pass "$1" | ${pkgs.mintotp}/bin/mintotp
             }
             compdef _pass otp
-          '')
-
-          (''
-            # Prepend nix profile
-            # Nix
-            if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
-              . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
-            fi
-
-            # home-manager session
-            if [ -e $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh ]; then
-              . $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh
-            fi
-            # End Nix
           '')
         ];
         history = {
