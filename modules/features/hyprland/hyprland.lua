@@ -92,7 +92,7 @@ hl.workspace_rule({
 -- See https://wiki.hyprland.org/Configuring/Keywords/
 
 -- Set programs that you use
-local terminal = "wezterm"
+local terminal = "ghostty"
 local fileManager = "thunar"
 local menu = "rofi -show combi"
 
